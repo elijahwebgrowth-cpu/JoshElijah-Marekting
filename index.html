@@ -231,6 +231,7 @@ nav{gap:18px;font-size:14px}
 .aim>:first-child{margin-top:auto}
 .cwf{display:flex;justify-content:space-between;align-items:center;padding:2px 16px 12px 12px;text-align:left}
 .cwf button{background:none;border:0;font-size:22px;color:#98a1b8;cursor:pointer;padding:2px 4px}.cwf span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#98a1b8}
+.spf{display:block}.spf p{margin:0 0 8px;color:#1f2430}.spf input,.spf textarea{display:block;width:100%;border:1px solid #e3e6ee;background:#fff;color:#1f2430;border-radius:10px;padding:10px 12px;font:400 14px "DM Sans";margin-bottom:8px}.spf textarea{min-height:84px;resize:vertical}.spf #sps{font-size:13px;margin-bottom:8px}.sup .spb{background:linear-gradient(90deg,#19b5ff,#7a5cff);color:#fff;border:0;text-align:center;width:100%}
 </style></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="tb xm"><div class="tk"><span>👑 JoshElijah Marketing System</span><span>🎄 Christmas special: FREE landing page with any marketing order</span><span>Low-cost marketing strategy</span><span class="dl"></span><a href="#invoice"><span>Pay by Fiverr or bank transfer, or get an invoice on how to start</span></a><a href="#christmas"><span>See the offer →</span></a><span>👑 JoshElijah Marketing System</span><span>🎄 Christmas special: FREE landing page with any marketing order</span><span>Low-cost marketing strategy</span><span class="dl"></span><a href="#invoice"><span>Pay by Fiverr or bank transfer, or get an invoice on how to start</span></a><a href="#christmas"><span>See the offer →</span></a><span>👑 JoshElijah Marketing System</span><span>🎄 Christmas special: FREE landing page with any marketing order</span><span>Low-cost marketing strategy</span><span class="dl"></span><a href="#invoice"><span>Pay by Fiverr or bank transfer, or get an invoice on how to start</span></a><a href="#christmas"><span>See the offer →</span></a></div></div>
@@ -363,7 +364,9 @@ nav{gap:18px;font-size:14px}
 <section class="aip" id="aip" aria-label="Chat assistant" hidden>
 <div class="cwh"><button type="button" id="aix" aria-label="Close chat">‹</button><span class="avs"><img data-logo alt=""><span>🤖</span></span><b>Hi 👋</b><span class="cwm"><button type="button" id="kb2" aria-label="Menu" aria-expanded="false">⋮</button><div id="kmenu" hidden><button type="button" id="msup">Support options</button><button type="button" id="mclr">Clear chat</button></div></span></div>
 <div class="cwb" id="v1"><div class="aim" id="aim" aria-live="polite"></div><div class="aic" id="aic"></div></div>
-<div class="cwb sup" id="v2" hidden><button type="button" id="sbk">‹ Back to chat</button><p>Choose how you want help from our team.</p>
+<div class="cwb sup" id="v2" hidden><button type="button" id="sbk">‹ Back to chat</button>
+<form id="spf" class="spf" novalidate><p><b>Email us a complaint or any problem</b></p><input id="spn" placeholder="Your name" aria-label="Your name" autocomplete="name"><input id="spe" type="email" placeholder="Your email (so we can reply)" aria-label="Your email" autocomplete="email"><textarea id="spm" placeholder="Tell us what is happening..." aria-label="Your message"></textarea><div id="sps" role="status" aria-live="polite"></div><button type="submit" class="spb">Send to support</button></form>
+<p>Or reach our team directly:</p>
 <a href="https://wa.me/2349065849343?text=Hello%2C%20I%20need%20support." target="_blank" rel="noopener">🇳🇬 WhatsApp Nigeria agent</a>
 <a href="https://wa.me/447456088275?text=Hello%2C%20I%20need%20support." target="_blank" rel="noopener">🇬🇧 WhatsApp UK agent</a>
 <a href="tel:+2349065849343">📞 Call Nigeria agent</a><a href="tel:+447456088275">📞 Call UK agent</a>
@@ -378,7 +381,7 @@ nav{gap:18px;font-size:14px}
 
 <script>
 (function(){
-var CFG={offerEnd:'2026-12-24T23:59:59',endpoint:'',aiEndpoint:'',reviewsApi:'',email:'elijahwebgrowth@gmail.com',alsoWhatsApp:true};
+var CFG={offerEnd:'2026-12-24T23:59:59',endpoint:'',notifyApi:'',aiEndpoint:'',reviewsApi:'',email:'elijahwebgrowth@gmail.com',alsoWhatsApp:true};
 var WA='https://wa.me/2349065849343?text=';var WAU='https://wa.me/447456088275?text=';
 var S=[["📱","Social Media Marketing and Management","Consistent, on-brand content that builds your audience.",["Content plan and post designs","Page setup and optimisation","Posting and community support","Monthly performance review"]],
 ["🎯","Facebook and Instagram Ads Management","Paid campaigns built to bring enquiries.",["Audience and offer setup","Ad creatives and copy","Campaign launch and tracking","Optimisation and reporting"]],
@@ -431,7 +434,7 @@ if(d==='x')L=L.filter(function(l){return l.id!==id});else if(d==='f')L.forEach(f
 draw();
 $('cdm').onclick=function(){L=L.filter(function(l){return !l.demo});save();draw()};
 function track(d){try{L.push({id:Date.now()+Math.random(),n:d.name||'Website enquiry',c:d.email||'',v:d.service||'Enquiry',s:0,f:true});save();draw()}catch(e){}}
-function post(d,st,okm){track(d);var W=d.agent==='uk'?WAU:WA;var msg='Hello, my name is '+d.name+'.\nBusiness: '+(d.business||'-')+'\nEmail: '+d.email+'\nService: '+(d.service||'-')+(d.budget?'\nBudget: '+d.budget:'')+'\n\n'+d.message;
+function post(d,st,okm){track(d);notify({type:'enquiry',name:d.name,email:d.email,business:d.business,service:d.service,budget:d.budget,message:d.message});var W=d.agent==='uk'?WAU:WA;var msg='Hello, my name is '+d.name+'.\nBusiness: '+(d.business||'-')+'\nEmail: '+d.email+'\nService: '+(d.service||'-')+(d.budget?'\nBudget: '+d.budget:'')+'\n\n'+d.message;
 if(CFG.endpoint){st.className='';st.textContent='Sending...';fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;st.className='ok';st.textContent=okm;if(CFG.alsoWhatsApp)chooseAgent(msg);return 1}).catch(function(){st.className='err';st.textContent='Could not send. Please message us on WhatsApp instead.';window.open(W+encodeURIComponent(msg),'_blank')})}
 else if(CFG.email){chooseAgent(msg);st.className='ok';st.textContent='Choose how to send your message: WhatsApp or email.'}else{window.open(W+encodeURIComponent(msg),'_blank');st.className='ok';st.textContent='Opening WhatsApp with your message. Press send there to reach us.'}}
 var EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -506,7 +509,7 @@ function withBlob(cb){invCanvas().toBlob(cb,'image/png')}
 function invCap(toMe){var cu=$('icu').value,tot=0,items=IT.map(function(t){tot+=t.q*t.p;return (t.d||'Service')+' x'+t.q}).join(', '),nm=($('ic').value||'').trim();
 return (toMe?'Hello, this is '+(nm||'a client')+'. Here is my invoice '+INO+'.':'Hello '+(nm||'there')+', please find your invoice '+INO+'.')+'\nServices: '+items+'\nTotal: '+fm(tot,cu)+'\nPayment method: '+$('ip').value}
 function sendInv(){withBlob(function(b){var num=($('icw').value||'').replace(/\D/g,''),em=($('ice').value||'').trim(),toMe=!(num||em),cap=invCap(toMe),nm=($('ic').value||'').trim(),sub='Invoice '+INO+(toMe?' from '+(nm||'a client'):' from JoshElijah Marketing System'),m=$('im');
-function go(copied){if(!copied)savePng(b);bump();var tip=copied?'Your invoice picture is copied. Paste it in the chat or email (long-press then Paste, or Ctrl+V).':'Your invoice picture is saved. Attach it in the chat or email.';m.textContent=tip;
+function go(copied){if(!copied)savePng(b);bump();var fr=new FileReader();fr.onload=function(){var tt=0;IT.forEach(function(t){tt+=t.q*t.p});notify({type:'invoice',invoice:INO,client:nm||'a client',toMe:toMe,services:IT.map(function(t){return (t.d||'Service')+' x'+t.q+' @ '+t.p}).join('; '),total:fm(tt,$('icu').value),payment:$('ip').value,caption:cap,image:fr.result})};fr.readAsDataURL(b);var tip=copied?'Your invoice picture is copied. Paste it in the chat or email (long-press then Paste, or Ctrl+V).':'Your invoice picture is saved. Attach it in the chat or email.';m.textContent=tip;
 if(toMe)chooseAgent(cap,sub,tip);else if(num)window.open('https://wa.me/'+num+'?text='+encodeURIComponent(cap),'_blank');else window.open('mailto:'+em+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(cap),'_self')}
 if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){go(1)}).catch(function(){go(0)})}else go(0)})}
 $('iwa').onclick=function(){sendInv()};
@@ -522,7 +525,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-wa]
 wire();
 $('invoice').onsubmit=function(e){e.preventDefault();var s=$('es2'),v=$('em2').value.trim();if(!EM.test(v)){s.className='err';s.textContent='Enter a valid email address.';$('em2').focus();return}
 if(CFG.endpoint){post({name:'Invoice request',email:v,service:'Invoice on how to get started',message:'Please send me an invoice on how to get started.'},s,'Thanks. Your invoice details are on the way.')}
-else{s.className='ok';s.textContent='Choose WhatsApp or email to send your request.';track({name:'Invoice request',email:v,service:'Invoice request'});chooseAgent('Hello, please send me an invoice on how to get started. My email: '+v)}};
+else{s.className='ok';s.textContent='Choose WhatsApp or email to send your request.';track({name:'Invoice request',email:v,service:'Invoice request'});notify({type:'enquiry',name:'Invoice request',email:v,service:'Invoice on how to get started',message:'Please send me an invoice on how to get started.'});chooseAgent('Hello, please send me an invoice on how to get started. My email: '+v)}};
+var SID=Math.random().toString(36).slice(2,8);
+function notify(o){if(!CFG.notifyApi)return;try{o.page=location.href.split('#')[0];o.time=new Date().toISOString();fetch(CFG.notifyApi,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).catch(function(){})}catch(e){}}
 /* assistant */
 var HIST=[],AIO=false;
 function aiDays(){var d=new Date(CFG.offerEnd)-new Date();return d>0?Math.floor(d/864e5):0}
@@ -569,7 +574,7 @@ function amsg(t,c){var d=document.createElement('div');d.className='m '+c;d.text
 function typing(){var d=document.createElement('div');d.className='m b';d.innerHTML='<span class="dt"></span><span class="dt"></span><span class="dt"></span>';$('aim').appendChild(d);$('aim').scrollTop=1e9;return d}
 function aact(a){if(!a||!a.length)return;var d=document.createElement('div');d.className='act';a.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x.l;b.onclick=function(){if(x.ag){chooseAgent('Hello, I have a question about your services.')}else if(x.ext){closeAI();openExt(x.ext)}else{closeAI();location.hash=x.go}};d.appendChild(b)});$('aim').appendChild(d);$('aim').scrollTop=1e9}
 function ask(q){q=q.trim();if(!q||AIO)return;$('aic').innerHTML='';amsg(q,'u');HIST.push({role:'user',content:q});AIO=true;var w=typing();
-function show(r){w.textContent=r.t;HIST.push({role:'assistant',content:r.t});aact(r.a);AIO=false}
+function show(r){w.textContent=r.t;HIST.push({role:'assistant',content:r.t});notify({type:'chat',session:SID,user:q,bot:r.t});aact(r.a);AIO=false}
 if(CFG.aiEndpoint){fetch(CFG.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:HIST})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){show({t:String(j.reply||''),a:[{l:'Talk to an agent',ag:1}]})}).catch(function(){show(brain(q))})}
 else setTimeout(function(){show(brain(q))},900)}
 function chips(){$('aic').innerHTML='';['What services do you offer?','How much does it cost?','Christmas offer','How do I pay?','Talk to an agent'].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){ask(t)};$('aic').appendChild(b)})}
@@ -589,7 +594,7 @@ $('aiq').oninput=function(){$('asd').className=this.value.trim()?'on':''};
 $('emr').innerHTML=['😊','👍','🙏','😂','❤️','🎉','🔥','👋'].map(function(x){return '<button type="button">'+x+'</button>'}).join('');
 $('emo').onclick=function(){$('emr').hidden=!$('emr').hidden};
 $('emr').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('aiq').value+=b.textContent;$('aiq').focus();$('asd').className='on'};
-$('v2').onclick=function(e){var b=e.target.closest('button');if(!b||b.id==='sbk')return;if(b.dataset.go){closeAI();location.hash=b.dataset.go}else if(b.id==='rpb'){closeAI();chooseAgent('Hello, I need support with a problem: ')}};
+$('v2').onclick=function(e){var b=e.target.closest('button');if(!b||b.id==='sbk')return;if(b.dataset.go){closeAI();location.hash=b.dataset.go}else if(b.id==='rpb'){$('spm').focus()}};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('aip').hidden)closeAI()});
 var EXT={clps:{u:'https://cl-ps-six.vercel.app/',n:'CL&PS',g:1},sms:{u:'https://mysmsnest.com/',n:'MySMSNest',g:0}},EX=null;
 function openExt(k){var e=EXT[k];if(!e)return;if(e.g){EX=k;$('gmt').textContent='Visit '+e.n+'?';$('gm').hidden=false;$('gmd').focus()}else window.open(e.u,'_blank','noopener')}
@@ -597,6 +602,11 @@ document.addEventListener('click',function(ev){var a=ev.target.closest('[data-ex
 $('gma').onclick=function(){var e=EXT[EX];$('gm').hidden=true;if(e)window.open(e.u,'_blank','noopener')};
 $('gmx').onclick=function(){$('gm').hidden=true};$('gm').onclick=function(ev){if(ev.target===this)$('gm').hidden=true};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('gm').hidden=true});
+$('spf').onsubmit=function(e){e.preventDefault();var s=$('sps'),n=$('spn').value.trim(),em=$('spe').value.trim(),m=$('spm').value.trim();
+if(m.length<5){s.className='err';s.textContent='Please tell us what is happening.';$('spm').focus();return}
+if(em&&!EM.test(em)){s.className='err';s.textContent='Please enter a valid email, or leave it empty.';$('spe').focus();return}
+if(CFG.notifyApi){notify({type:'support',name:n,email:em,message:m});s.className='ok';s.textContent='Sent. Our team will reply'+(em?' by email.':' soon.');$('spf').reset()}
+else{window.open('mailto:'+CFG.email+'?subject='+encodeURIComponent('Support request'+(n?' from '+n:''))+'&body='+encodeURIComponent((n?'Name: '+n+'\n':'')+(em?'Email: '+em+'\n':'')+'\n'+m),'_self');s.className='ok';s.textContent='Your email app is opening. Press send to email us.'}};
 $('fabm').onclick=function(){chooseAgent('Hello, I would like to know more.')};
 var RL=null,RP=[];
 function shrink(file,max,type,cb){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var x=c.getContext('2d');if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);var du=c.toDataURL(type,.85);c.toBlob(function(b){URL.revokeObjectURL(u);cb(b?{f:new File([b],file.name.replace(/\.[^.]+$/,'')+(type==='image/png'?'.png':'.jpg'),{type:type}),u:du}:null)},type,.85)};im.onerror=function(){cb(null)};im.src=u}
