@@ -327,7 +327,7 @@ nav{gap:18px;font-size:14px}
 <label style="margin-top:16px">Payment method<select id="ip"><option>Bank transfer</option><option>Fiverr checkout</option><option>Other (agreed on WhatsApp)</option></select></label>
 <label style="margin-top:12px">Note (optional)<textarea id="in" style="min-height:70px"></textarea></label>
 <div class="cta" style="margin-top:16px"><button class="btn" type="button" id="iwa">Send invoice</button></div>
-<p class="note" id="im">Press Send invoice. A share menu opens with the invoice picture attached: choose WhatsApp or email and it goes as an image, not text. If your device has no share menu, the picture is copied and you paste it in the chat.</p></div>
+<p class="note" id="im">Press Send invoice. Your invoice picture is made and copied, then your chat with us opens on WhatsApp (choose Nigeria or UK) with your message ready. Paste the picture in the chat.</p></div>
 <div id="inv"></div></div></div></section></div>
 
 <div class="pg" id="p-crm"><section><div class="wrap"><div class="eb">CRM</div><h2>Lead tracker</h2><p class="sub">Add leads, move them through the stages and never forget a follow-up. This is the kind of system we set up for clients.</p>
@@ -507,7 +507,7 @@ function bump(){try{localStorage.setItem('jes-inv',(+localStorage.getItem('jes-i
 function savePng(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Invoice-'+INO+'.png';document.body.appendChild(a);a.click();a.remove();$('im').textContent='Invoice picture saved. Attach it in WhatsApp or email.'}
 function withBlob(cb){invCanvas().toBlob(cb,'image/png')}
 function invCap(toMe){var cu=$('icu').value,tot=0,items=IT.map(function(t){tot+=t.q*t.p;return (t.d||'Service')+' x'+t.q}).join(', '),nm=($('ic').value||'').trim();
-return (toMe?'Hello, this is '+(nm||'a client')+'. Here is my invoice '+INO+'.':'Hello '+(nm||'there')+', please find your invoice '+INO+'.')+'\nServices: '+items+'\nTotal: '+fm(tot,cu)+'\nPayment method: '+$('ip').value}
+return (toMe?'Hello JoshElijah, my name is '+(nm||'a client')+'. Can you review my invoice and tell me how we start?\nInvoice: '+INO:'Hello '+(nm||'there')+', please find your invoice '+INO+'.')+'\nServices: '+items+'\nTotal: '+fm(tot,cu)+'\nPayment method: '+$('ip').value}
 var PRE=null,PT=0;
 function refreshBlob(){PRE=null;clearTimeout(PT);PT=setTimeout(function(){try{invCanvas().toBlob(function(b){PRE=b},'image/png')}catch(e){}},250)}
 var _ip=iprev;iprev=function(){_ip();refreshBlob()};
@@ -518,7 +518,7 @@ notifyInv(b,cap,nm,toMe);
 function paste(copied){if(!copied)savePng(b);bump();var tip=copied?'Your invoice picture is copied. Paste it in the chat or email (long-press then Paste, or Ctrl+V).':'Your invoice picture is saved. Attach it in the chat or email.';m.textContent=tip;
 if(toMe)chooseAgent(cap,sub,tip);else if(num)window.open('https://wa.me/'+num+'?text='+encodeURIComponent(cap),'_blank');else window.open('mailto:'+em+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(cap),'_self')}
 function clip(){if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){paste(1)}).catch(function(){paste(0)})}else paste(0)}
-if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:sub,text:cap}).then(function(){bump();m.textContent='Invoice sent as a picture.'}).catch(function(e){if(!e||e.name!=='AbortError')clip()})}else clip()}
+if(!toMe&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:sub,text:cap}).then(function(){bump();m.textContent='Invoice sent as a picture.'}).catch(function(e){if(!e||e.name!=='AbortError')clip()})}else clip()}
 $('iwa').onclick=function(){sendInv()};
 irows();iprev();
 cards('hs2',9);$('wy2').innerHTML=$('wy').innerHTML;$('hres').innerHTML=$('res').innerHTML;$('rv2').innerHTML=$('rv').innerHTML;$('bl2').innerHTML=$('bl').innerHTML;$('hp2').innerHTML=$('pp').innerHTML;
